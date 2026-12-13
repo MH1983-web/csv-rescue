@@ -1,0 +1,6 @@
+name,email,status,notes
+ Alex ,alex@example.com,active,Welcome
+ Alex ,alex@example.com,active,Welcome
+Sam,,pending,"Needs review, then approve"
+,,,
+Jordan,jordan@example.org,active,=1+1
