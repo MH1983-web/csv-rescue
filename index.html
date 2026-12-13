@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Free offline CSV cleaner and duplicate finder. Check missing values, mask selected columns, and export CSV or JSON without uploading your data.">
+<title>CSV Rescue — Offline CSV Cleaner &amp; Duplicate Finder</title>
+<style>
+:root{color-scheme:light;--ink:#14313c;--muted:#536b74;--line:#c9d9de;--green:#075f50;--wash:#edf5f4;--paper:#fff}*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:40px 24px 60px}header{max-width:850px;margin-bottom:28px}.eyebrow{color:var(--green);font-size:.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.04em;margin:10px 0 18px}h2{margin:0 0 10px;font-size:1.25rem}h3{font-size:1rem;margin:16px 0 8px}p{margin:8px 0 16px}.sub{font-size:1.1rem;color:var(--muted)}.badge{display:inline-block;background:#dcefe8;border-radius:30px;padding:5px 12px;font-size:.85rem;font-weight:700}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{background:var(--paper);border:1px solid var(--line);padding:24px;border-radius:16px;margin-bottom:20px;box-shadow:0 5px 20px #14313c06}.full{grid-column:1/-1}label{display:block;font-weight:650;margin:12px 0 5px}select,input[type=file],textarea{font:inherit;max-width:100%}textarea{display:block;width:100%;min-height:150px;padding:12px;border:1px solid #8da7b1;border-radius:8px;font-family:ui-monospace,monospace;font-size:.87rem}select{padding:8px;border:1px solid #8da7b1;border-radius:6px;background:white}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:8px;accent-color:var(--green)}.check{font-weight:450;display:flex;align-items:baseline;gap:3px}.check input{flex-shrink:0}button{cursor:pointer;border:1px solid var(--green);border-radius:8px;padding:10px 16px;background:var(--green);color:white;font:inherit;font-weight:650;margin:8px 8px 0 0}button.secondary{background:white;color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b47800;outline-offset:3px}.note{font-size:.88rem;color:var(--muted)}.notice{background:var(--wash);border-left:4px solid var(--green);padding:12px 16px;border-radius:4px}#status{white-space:pre-wrap}#status.error{color:#9d2020;background:#fff1ed;padding:12px;border-radius:8px}#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.stat{padding:12px;background:var(--wash);border-radius:8px;font-size:.8rem}.stat b{display:block;font-size:1.4rem}.table-wrap{overflow:auto;max-height:350px;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere;min-width:100px;max-width:320px}th{position:sticky;top:0;background:#e5eeee}ul{padding-left:22px}li{margin:5px 0}.columns{display:flex;gap:8px 20px;flex-wrap:wrap}.columns label{margin:4px 0}details{margin:12px 0}summary{cursor:pointer;font-weight:650}.hidden{display:none!important}footer{font-size:.85rem;color:var(--muted)}@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:25px 14px}.card{padding:18px}#stats{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main>
+<header><span class="eyebrow">Small file. Clear answers. Your device.</span><h1>Rescue your CSV.</h1><p class="sub">Find duplicate rows and missing values. Preview the changes, then download a fresh copy. No account, installation, or upload required.</p><span class="badge">Works offline · Free &amp; open source</span></header>
+<div class="grid">
+<section class="card"><h2>1. Open your data</h2><p class="note">UTF-8 CSV or TSV, up to 5 MiB, 20,000 data rows and 100 columns. The first row must contain unique column names. Excel files (.xlsx) need to be saved as CSV first.</p><label for="file">Choose a file from your device</label><input id="file" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"><label for="input">Or paste CSV text</label><textarea id="input" spellcheck="false" placeholder="name,email,status&#10;Alex,alex@example.com,active"></textarea><label for="delimiter">Separator</label><select id="delimiter"><option value="auto">Detect automatically</option><option value=",">Comma (,)</option><option value=";">Semicolon (;)</option><option value="tab">Tab (TSV)</option></select><div><button id="analyze">Check data</button><button id="demo" class="secondary">Try fictional sample</button><button id="clear" class="secondary">Clear all</button></div><p class="note">Choosing a file fills the text box. Click Check data to inspect it. Your source file is never overwritten.</p></section>
+<section class="card"><h2>What this helps with</h2><ul><li>Clean a customer list or survey export.</li><li>Prepare a small annotation or AI training dataset.</li><li>Convert CSV to JSON without sending it to a website.</li><li>Find formula-like cells before using a spreadsheet.</li><li>Replace chosen columns before sharing a copy.</li></ul><div class="notice">The tool processes data in this page’s memory. It has no analytics, cloud processing, external libraries, or saved browser history of your data. Close or clear the page when finished.</div><details><summary>Before you share a file</summary><p class="note">Column masking only replaces the columns you select. Emails in notes, names, identifiers, and other private details can remain. This is not anonymization or a complete personal-data scanner. Always review the exported file.</p></details></section>
+<section id="results" class="card full hidden"><h2>2. Review what was found</h2><div id="stats"></div><ul id="findings"></ul><p class="note">Row numbers are CSV record numbers, including the header as row 1. A quoted cell may span multiple physical lines. Duplicate comparison uses every column and is case-sensitive.</p><details><summary>Preview original data (first 20 rows; may contain private information)</summary><div id="original" class="table-wrap"></div></details></section>
+<section id="options" class="card hidden"><h2>3. Choose changes</h2><label class="check"><input id="trim" type="checkbox">Trim spaces at the start and end of every data cell</label><label class="check"><input id="dropBlank" type="checkbox">Remove entirely blank rows</label><label class="check"><input id="dedup" type="checkbox">Remove duplicate rows, keeping the first</label><p class="note">These changes apply in the order shown. Trimming can make two rows identical. No types are inferred: 00123 stays 00123 in the exported CSV text.</p><h3>Replace selected columns with [MASKED]</h3><div id="maskColumns" class="columns"></div><p class="note">Replacement also affects blank cells in selected columns. Masking occurs after duplicate removal and can create identical rows.</p><button id="preview">Preview changes</button></section>
+<section id="exportOptions" class="card hidden"><h2>4. Download a new copy</h2><label for="formula">CSV formula-like cells</label><select id="formula"><option value="block">Block CSV export if any remain (recommended)</option><option value="replace">Replace formula-like cells with [FORMULA REMOVED]</option></select><p class="note">Includes cells beginning with =, +, -, @, full-width equivalents, tabs or line breaks, and formulas after spaces. Negative numbers and international phone numbers may be flagged. Replacement changes those values; JSON keeps them as text. CSV escaping alone cannot guarantee safe spreadsheet behavior.</p><label class="check"><input id="confirm" type="checkbox">I reviewed the preview and selected changes</label><button id="csv" disabled>Download cleaned CSV</button><button id="json" class="secondary" disabled>Download JSON</button><button id="report" class="secondary" disabled>Download summary report</button><p class="note">The report contains counts and selected column names, not source values. JSON is for data tools, not for opening as a spreadsheet. Import CSV columns as text in Excel to preserve leading zeros.</p></section>
+<section id="output" class="card full hidden"><h2>Change preview</h2><p id="changes"></p><div id="cleaned" class="table-wrap"></div><p class="note">Shows the first 20 output rows. Check the full exported file before using it for work.</p></section>
+</div><p id="status" role="status" aria-live="polite">Start with the fictional sample to see how it works.</p><footer><p>CSV Rescue v1.0.0 · MIT license · No content is automatically assessed for truth, legal compliance, or training quality.</p></footer>
+</main>
+<script id="core">
+'use strict';
+const CSVRescue = (() => {
+  const MAX_BYTES = 5 * 1024 * 1024, MAX_ROWS = 20000, MAX_COLS = 100;
+  function parse(text, delimiter = ',') {
+    if (![',',';','\t'].includes(delimiter)) throw Error('Choose a comma, semicolon, or tab separator.');
+    if (typeof text !== 'string' || new TextEncoder().encode(text).length > MAX_BYTES) throw Error('The input exceeds the 5 MiB limit.');
+    if (text.includes('\0') || text.includes('\ufffd')) throw Error('The input contains a null byte or replacement character. Save it as UTF-8 and try again.');
+    text = text.replace(/^\ufeff/, '');
+    if (!text) throw Error('Add a CSV file or paste some text first.');
+    const rows = []; let row = [], cell = '', quoted = false, closed = false, atStart = true;
+    function field() { row.push(cell); cell = ''; closed = false; atStart = true; if (row.length > MAX_COLS) throw Error('The input exceeds 100 columns.'); }
+    function record() { field(); rows.push(row); row = []; if (rows.length > MAX_ROWS + 1) throw Error('The input exceeds 20,000 data rows.'); }
+    for (let i=0; i<text.length; i++) {
+      const c=text[i];
+      if (quoted) {
+        if (c === '"') { if (text[i+1] === '"') { cell+='"'; i++; } else { quoted=false; closed=true; } }
+        else cell+=c;
+      } else if (c===delimiter) field();
+      else if (c==='\r' || c==='\n') { if(c==='\r' && text[i+1]==='\n') i++; record(); }
+      else if (c==='"') { if (!atStart || closed) throw Error('Unexpected quote near CSV record '+(rows.length+1)+'. Quotes must surround the entire cell.'); quoted=true; atStart=false; }
+      else { if (closed) throw Error('Unexpected text after a closing quote near CSV record '+(rows.length+1)+'.'); cell+=c; atStart=false; }
+    }
+    if (quoted) throw Error('Unclosed quoted cell near CSV record '+(rows.length+1)+'.');
+    if (cell.length || row.length || closed || !/[\r\n]$/.test(text)) record();
+    const headers=rows.shift();
+    if (headers.some(h=>!h.trim())) throw Error('Every column needs a nonblank name in the first row.');
+    const normalized=headers.map(h=>h.trim().toLocaleLowerCase('en-US'));
+    if (new Set(normalized).size!==headers.length) throw Error('Column names must be unique, ignoring spaces and letter case. Rename repeated headers.');
+    for (let i=0;i<rows.length;i++) { if(rows[i].length===1 && rows[i][0]==='') rows[i]=headers.map(()=>''); }
+    for (let i=0;i<rows.length;i++) if (rows[i].length!==headers.length) throw Error('CSV record '+(i+2)+' has '+rows[i].length+' cells; expected '+headers.length+'. Check the separator or missing quotes.');
+    return {headers,rows,delimiter};
+  }
+  function detect(text) {
+    const candidates = [',',';','\t'].flatMap(d=>{try {const data=parse(text,d);return [{d, width:data.headers.length}];}catch{return [];}}).sort((a,b)=>b.width-a.width);
+    if (!candidates.length) throw Error('Could not detect a consistent CSV structure. Choose the separator explicitly to see the parsing error.');
+    if (candidates.length>1 && candidates[0].width===candidates[1].width && candidates[0].width>1) throw Error('The separator is ambiguous. Select comma, semicolon or tab explicitly.');
+    return candidates[0].d;
+  }
+  function formulaLike(value) { return /^[ \uFEFF]*[\t\r\n]/u.test(value) || /^[\s\uFEFF]*[=+\-@＝＋－＠]/u.test(value); }
+  function analyze(data) {
+    const seen=new Map(), duplicateRecords=[], blankRecords=[], missing=data.headers.map(()=>0), formulas=[], emails=[];
+    const checkCells=(row,record)=>row.forEach((v,c)=>{if(formulaLike(v))formulas.push({record,column:c+1});if(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(v))emails.push({record,column:c+1});});
+    checkCells(data.headers,1);
+    data.rows.forEach((row,i)=>{
+      const key=JSON.stringify(row); if(seen.has(key))duplicateRecords.push({record:i+2,first:seen.get(key)});else seen.set(key,i+2);
+      if(row.every(v=>!v.trim()))blankRecords.push(i+2);
+      row.forEach((v,c)=>{if(!v.trim())missing[c]++;}); checkCells(row,i+2);
+    });
+    return {rows:data.rows.length,columns:data.headers.length,duplicateRecords,blankRecords,missing,formulas,emails};
+  }
+  function transform(data, options={}) {
+    const mask=new Set(options.mask || []); for(const c of mask) if(!Number.isInteger(c)||c<0||c>=data.headers.length)throw Error('Invalid masking column.');
+    let trimmedCells=0,blankRemoved=0,duplicatesRemoved=0,maskedCells=0,formulasRemoved=0;
+    const seen=new Set(), rows=[];
+    for(const original of data.rows) {
+      let row=original.map(v=>{const t=options.trim?v.trim():v;if(t!==v)trimmedCells++;return t;});
+      if(options.dropBlank && row.every(v=>!v.trim())){blankRemoved++;continue;}
+      const key=JSON.stringify(row); if(options.dedup && seen.has(key)){duplicatesRemoved++;continue;}seen.add(key);
+      row=row.map((v,c)=>{if(mask.has(c)){maskedCells++;return '[MASKED]';}return v;});rows.push(row);
+    }
+    let headers=data.headers.slice();
+    if(options.formula==='replace') {
+      const replace=v=>{if(formulaLike(v)){formulasRemoved++;return '[FORMULA REMOVED]';}return v;};
+      headers=headers.map(replace);for(let i=0;i<rows.length;i++)rows[i]=rows[i].map(replace);
+      if(new Set(headers).size!==headers.length)throw Error('Replacing formula-like column names would create duplicate headers. Rename those columns in the source first.');
+    }
+    return {data:{headers,rows,delimiter:data.delimiter}, changes:{inputRows:data.rows.length,outputRows:rows.length,trimmedCells,blankRemoved,duplicatesRemoved,maskedCells,formulasRemoved}};
+  }
+  function csv(data) {
+    if(analyze(data).formulas.length)throw Error('CSV download blocked: formula-like cells remain. Choose replacement or download JSON.');
+    const quote=v=>'"'+v.replaceAll('"','""')+'"';
+    return [data.headers,...data.rows].map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n';
+  }
+  function json(data) { return JSON.stringify(data.rows.map(row=>Object.fromEntries(data.headers.map((h,c)=>[h,row[c]]))),null,2); }
+  return {parse,detect,analyze,transform,csv,json,formulaLike,MAX_BYTES,MAX_ROWS,MAX_COLS};
+})();
+</script>
+<script id="app">
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const demo='name,email,status,notes\n Alex ,alex@example.com,active,Welcome\n Alex ,alex@example.com,active,Welcome\nSam,,pending,"Needs review, then approve"\n,,,\nJordan,jordan@example.org,active,=1+1\n';
+let original=null, preview=null, loaded=false, loadToken=0;
+function message(text,error=false){$('status').textContent=text;$('status').className=error?'error':'';}
+function lock(){preview=null;$('confirm').checked=false;for(const id of ['csv','json','report'])$(id).disabled=true;$('output').classList.add('hidden');}
+function invalidate(){original=null;lock();for(const id of ['results','options','exportOptions'])$(id).classList.add('hidden');}
+function table(target,data){const t=document.createElement('table'),head=document.createElement('thead'),tr=document.createElement('tr');for(const v of data.headers){const th=document.createElement('th');th.scope='col';th.textContent=v;tr.append(th);}head.append(tr);t.append(head);const body=document.createElement('tbody');for(const row of data.rows.slice(0,20)){const r=document.createElement('tr');for(const v of row){const td=document.createElement('td');td.textContent=v;r.append(td);}body.append(r);}t.append(body);$(target).replaceChildren(t);}
+function finding(text){const li=document.createElement('li');li.textContent=text;$('findings').append(li);}
+$('file').addEventListener('change',async()=>{const token=++loadToken;invalidate();const file=$('file').files[0];if(!file)return;loaded=true;$('analyze').disabled=true;try{if(file.size>CSVRescue.MAX_BYTES)throw Error('Choose a file smaller than 5 MiB.');const buffer=await file.arrayBuffer();const text=new TextDecoder('utf-8',{fatal:true}).decode(buffer);if(token!==loadToken)return;$('input').value=text;loaded=false;message('File loaded. Click Check data.');}catch(e){if(token!==loadToken)return;$('input').value='';loaded=false;message(e.message==='The encoded data was not valid for encoding utf-8'?'Save the file as UTF-8 CSV and try again.':e.message,true);}finally{if(token===loadToken)$('analyze').disabled=false;}});
+$('input').addEventListener('input',()=>{++loadToken;loaded=false;$('analyze').disabled=false;$('file').value='';invalidate();message('Input changed. Click Check data again.');});
+$('delimiter').addEventListener('change',()=>{invalidate();message('Separator changed. Click Check data again.');});
+$('demo').addEventListener('click',()=>{++loadToken;loaded=false;$('analyze').disabled=false;$('file').value='';$('input').value=demo;$('delimiter').value=',';invalidate();$('analyze').click();});
+$('clear').addEventListener('click',()=>{++loadToken;loaded=false;$('analyze').disabled=false;$('file').value='';$('input').value='';invalidate();for(const id of ['original','cleaned','findings','stats','maskColumns'])$(id).replaceChildren();for(const id of ['trim','dropBlank','dedup'])$(id).checked=false;$('formula').value='block';message('All loaded data and previews cleared. Downloaded files remain on your device.');});
+$('analyze').addEventListener('click',()=>{if(loaded)return;invalidate();try{let d=$('delimiter').value;const text=$('input').value;d=d==='auto'?CSVRescue.detect(text):d==='tab'?'\t':d;original=CSVRescue.parse(text,d);const a=CSVRescue.analyze(original);$('stats').replaceChildren();for(const [label,value]of [['Data rows',a.rows],['Duplicate rows',a.duplicateRecords.length],['Blank cells',a.missing.reduce((x,y)=>x+y,0)],['Formula-like cells',a.formulas.length]]){const div=document.createElement('div');div.className='stat';const b=document.createElement('b');b.textContent=String(value);div.append(b,document.createTextNode(label));$('stats').append(div);}$('findings').replaceChildren();finding('Separator: '+({',':'comma',';':'semicolon','\t':'tab'}[d])+'. '+a.columns+' columns.');finding(a.blankRecords.length+' entirely blank rows.');for(let c=0;c<a.missing.length;c++)if(a.missing[c])finding('Column “'+original.headers[c]+'”: '+a.missing[c]+' blank cells.');if(a.duplicateRecords.length)finding('Duplicate CSV records (first 20): '+a.duplicateRecords.slice(0,20).map(r=>r.record+' repeats '+r.first).join('; ')+'.');if(a.formulas.length)finding('Formula-like positions (first 20; record/column): '+a.formulas.slice(0,20).map(r=>r.record+'/'+r.column).join(', ')+'. CSV export will be blocked until these are replaced.');finding(a.emails.length+' cells contain an email-like pattern. This is a limited signal, not a complete privacy scan.');table('original',original);$('maskColumns').replaceChildren();original.headers.forEach((h,i)=>{const l=document.createElement('label');l.className='check';const cb=document.createElement('input');cb.type='checkbox';cb.value=String(i);cb.addEventListener('change',lock);l.append(cb,document.createTextNode(h));$('maskColumns').append(l);});for(const id of ['results','options','exportOptions'])$(id).classList.remove('hidden');message('Check complete. Select changes, then preview them.');}catch(e){invalidate();message(e.message,true);}});
+for(const id of ['trim','dropBlank','dedup','formula'])$(id).addEventListener('change',lock);
+$('preview').addEventListener('click',()=>{lock();if(!original)return;try{const mask=Array.from($('maskColumns').querySelectorAll('input:checked')).map(x=>Number(x.value));const options={trim:$('trim').checked,dropBlank:$('dropBlank').checked,dedup:$('dedup').checked,mask,formula:$('formula').value};preview=CSVRescue.transform(original,options);preview.options=options;table('cleaned',preview.data);const c=preview.changes;$('changes').textContent=c.inputRows+' input rows → '+c.outputRows+' output rows. '+c.trimmedCells+' cells trimmed; '+c.blankRemoved+' blank rows removed; '+c.duplicatesRemoved+' duplicate rows removed; '+c.maskedCells+' cells masked; '+c.formulasRemoved+' formula-like cells replaced.';$('output').classList.remove('hidden');message('Preview ready. Review the changes and tick the review box to enable downloads.');}catch(e){message(e.message,true);}});
+$('confirm').addEventListener('change',()=>{const ready=Boolean(preview && $('confirm').checked);$('json').disabled=!ready;$('report').disabled=!ready;$('csv').disabled=!ready || CSVRescue.analyze(preview.data).formulas.length>0;if(ready && $('csv').disabled)message('CSV is blocked because formula-like cells remain. JSON and the summary report are available.');});
+function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+$('csv').addEventListener('click',()=>{if(!preview||!$('confirm').checked)return;try{download('csv-rescue-cleaned.csv',CSVRescue.csv(preview.data),'text/csv;charset=utf-8');message('CSV download requested. Review the full downloaded file before using it.');}catch(e){message(e.message,true);}});
+$('json').addEventListener('click',()=>{if(preview&&$('confirm').checked)download('csv-rescue-data.json',CSVRescue.json(preview.data),'application/json');});
+$('report').addEventListener('click',()=>{if(!preview||!$('confirm').checked)return;const stats=CSVRescue.analyze(preview.data);const report={tool:'CSV Rescue',version:'1.0.0',generatedAt:new Date().toISOString(),changes:preview.changes,options:{...preview.options,mask:preview.options.mask.map(c=>original.headers[c])},remaining:{formulaLikeCells:stats.formulas.length,blankCells:stats.missing.reduce((x,y)=>x+y,0),duplicateRows:stats.duplicateRecords.length,emailLikeCells:stats.emails.length},limits:'Counts and pattern checks only. Not anonymization or proof of dataset quality.'};download('csv-rescue-summary.json',JSON.stringify(report,null,2),'application/json');});
+})();
+</script></body></html>
