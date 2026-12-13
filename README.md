@@ -4,6 +4,8 @@ Clean small CSV files without uploading them. Find duplicate rows, missing value
 
 For freelancers, small businesses, researchers and people preparing annotation datasets. **No coding, account, paid service, AI API or installation required.**
 
+**[Open CSV Rescue in your browser](https://mh1983-web.github.io/csv-rescue/)** — click **Try fictional sample** to begin. For offline use, follow the steps below.
+
 ## Start in one minute
 
 1. On this repository, choose **Code → Download ZIP**.
